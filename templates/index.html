@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>e-Drug3D Prototype</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>Cheminformatic Tools and Databases for Pharmacology</h1>
+</header>
+
+<nav>
+    <a href="https://chemoinfo.ipmc.cnrs.fr/index.html">Home</a>
+    <a>e-Drug3D</a>
+    <a>LEA3D</a>
+    <a>SENSAAS</a>
+    <a>IPMC</a>
+</nav>
+
+<section class="search-area">
+    <b>Search molecule:</b>
+    <input type="text" id="searchInput" placeholder="ex: VIMSELTINIB">
+    <button onclick="searchMolecule()">Search</button>
+</section>
+
+<table class="drug-table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>name</th>
+            <th>INN</th>
+            <th>Class</th>
+            <th>Route</th>
+            <th>PK parameters</th>
+            <th>Primary Target</th>
+            <th>Links</th>
+        </tr>
+    </thead>
+
+    <tbody id="results">
+        <tr>
+            <td colspan="8">Search a molecule...</td>
+        </tr>
+    </tbody>
+</table>
+
+<script>
+async function searchMolecule() {
+    const q = document.getElementById("searchInput").value;
+
+    const response = await fetch(`/api/search?q=${encodeURIComponent(q)}`);
+    const data = await response.json();
+
+    const tbody = document.getElementById("results");
+    tbody.innerHTML = "";
+
+    if (data.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="9">No result found</td></tr>`;
+        return;
+    }
+
+    data.forEach(mol => {
+        tbody.innerHTML += `
+            <tr>
+                <td>${mol.id || ""}</td>
+                <td>
+                    <b>${mol.name || ""}</b><br><br>
+                    <img src="${mol.image_url}" class="mol-img" onerror="this.style.display='none'">
+                </td>
+
+                <td>${mol.inn || ""}</td>
+
+                <td>${mol.class || ""}</td>
+
+                <td>${mol.route || ""}</td>
+
+                <td>
+                    <p><b>Cmax:</b> ${mol.cmax || ""}</p>
+                    <p><b>Tmax:</b> ${mol.tmax || ""}</p>
+                    <p><b>VD:</b> ${mol.vd || ""}</p>
+                    <p><b>PPB:</b> ${mol.ppb || ""}</p>
+                    <p><b>Cl:</b> ${mol.cl || ""}</p>
+                    <p><b>Half-life:</b> ${mol.half_life || ""}</p>
+                    <p><b>Solubility:</b> ${mol.solubility || ""}</p>
+                </td>
+
+                <td>${mol.target || ""}</td>
+
+                <td>
+                    <a href="https://www.ema.europa.eu/en/search?search_api_fulltext=${mol.name}" target="_blank">EMA</a><br>
+                    <a href="https://drugs.ncats.io/substances?q=${mol.name}" target="_blank">Inxight Drugs</a><br>
+                    <a href="https://www.ebi.ac.uk/chembl/g/#search_results/all/query=${mol.name}" target="_blank">ChEMBL</a>
+                </td>
+            </tr>
+        `;
+    });
+}
+</script>
+
+</body>
+</html>

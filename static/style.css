@@ -1,0 +1,55 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #4c5875;
+    color: white;
+    padding: 30px;
+}
+
+nav {
+    background: black;
+    color: white;
+    display: flex;
+    justify-content: space-around;
+    padding: 15px;
+    font-weight: bold;
+}
+
+.search-area {
+    padding: 25px;
+}
+
+.search-area input {
+    padding: 8px;
+    width: 260px;
+}
+
+button {
+    padding: 8px 14px;
+    cursor: pointer;
+}
+
+.drug-table {
+    width: 99%;
+    margin: 10px;
+    border-collapse: collapse;
+}
+
+.drug-table th {
+    background: #c0c0c0;
+    border: 1px solid #5C6785;
+    padding: 8px;
+}
+
+.drug-table td {
+    border: 1px solid #5C6785;
+    padding: 8px;
+    vertical-align: middle;
+}
+
+.mol-img {
+    max-width: 220px;
+}
